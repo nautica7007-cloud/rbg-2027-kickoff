@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2027 RBG NEW YEAR KICK OFF | ROHAN BEAUTICIAN GROUP</title>
+  <meta name="description" content="A NEW BEGINNING, A GREATER RBG — 로한뷰티션그룹 2027 신년 시무식 공식 웹페이지">
+  <meta name="theme-color" content="#050505">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ROHAN BEAUTICIAN GROUP">
+  <meta property="og:title" content="2027 RBG NEW YEAR KICK OFF">
+  <meta property="og:description" content="A NEW BEGINNING, A GREATER RBG — ONE TEAM. ONE DREAM. ONE FUTURE.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    // JS 사용 가능 시에만 인트로/스크롤 연출을 켭니다. 스크립트 로드 실패 시 6초 뒤 본문을 그대로 노출합니다.
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js', 'intro-active');
+      setTimeout(function () {
+        if (!window.__rbgReady) { r.classList.remove('js', 'intro-active'); }
+      }, 6000);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- 3D 골드 파티클 배경 -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============ 01. INTRO ============ -->
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="2027 RBG NEW YEAR KICK OFF 인트로">
+    <div class="intro__inner">
+      <p class="intro__eyebrow">NEW YEAR KICK OFF</p>
+
+      <div class="intro__year" role="img" aria-label="2027">
+        <span class="digit" data-d="2" aria-hidden="true"></span>
+        <span class="digit" data-d="0" aria-hidden="true"></span>
+        <span class="digit" data-d="2" aria-hidden="true"></span>
+        <span class="digit" data-d="7" aria-hidden="true"></span>
+      </div>
+
+      <div class="intro__logo">
+        <span class="logo-mark" aria-hidden="true">RBG</span>
+        <span class="logo-name">ROHAN BEAUTICIAN GROUP</span>
+      </div>
+
+      <p class="intro__slogan">A NEW BEGINNING, A GREATER RBG</p>
+
+      <button type="button" id="enterBtn" class="btn btn--gold intro__enter">
+        <span>ENTER THE 2027</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="header__in">
+      <a href="#main" class="brand" aria-label="2027 RBG NEW YEAR KICK OFF 처음으로">
+        <span class="brand__mark">RBG</span>
+        <span class="brand__txt">2027 KICK OFF</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="페이지 내 메뉴">
+        <a href="#message">MESSAGE</a>
+        <a href="#vision">VISION</a>
+        <a href="#people">PEOPLE</a>
+        <a href="#program">PROGRAM</a>
+        <a href="#awards">AWARDS</a>
+        <a href="#promise">PROMISE</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#ending">CONTACT</a>
+      </nav>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="site">
+    <main>
+
+      <!-- ============ 02. MAIN VISUAL ============ -->
+      <section class="hero" id="main" aria-label="메인 비주얼">
+        <video id="heroVideo" class="hero__video" muted loop playsinline webkit-playsinline preload="metadata" hidden></video>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow" data-enter style="--i:0">ROHAN BEAUTICIAN GROUP</p>
+          <h1 class="hero__title">
+            <span class="hero__year gold-text" data-enter style="--i:1">2027</span>
+            <span class="hero__name" data-enter style="--i:2">NEW YEAR KICK OFF</span>
+          </h1>
+          <p class="hero__slogan" data-enter style="--i:3">A NEW BEGINNING, <em>A GREATER RBG</em></p>
+
+          <ul class="hero__info" data-enter style="--i:4">
+            <li><span>DATE</span><b data-bind="event.date">2027. 01</b></li>
+            <li><span>VENUE</span><b data-bind="event.venue">장소 추후 공지</b></li>
+          </ul>
+
+          <div class="hero__cta" data-enter style="--i:5">
+            <a href="#program" class="btn btn--gold"><span>EVENT PROGRAM</span></a>
+            <a href="#promise" class="btn btn--line"><span>2027 PROMISE</span></a>
+          </div>
+        </div>
+
+        <div class="hero__controls" id="heroControls" hidden>
+          <button type="button" id="vPlay" aria-label="영상 일시정지"><i class="fa-solid fa-pause"></i></button>
+          <button type="button" id="vMute" aria-label="소리 켜기"><i class="fa-solid fa-volume-xmark"></i></button>
+        </div>
+
+        <a href="#message" class="hero__scroll" aria-label="아래로 스크롤"><span>SCROLL</span><i></i></a>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>FUTURE</span><i>✦</i><span>CONNECTION</span><i>✦</i><span>GROWTH</span><i>✦</i><span>CHALLENGE</span><i>✦</i><span>ONE TEAM</span><i>✦</i>
+            <span>FUTURE</span><i>✦</i><span>CONNECTION</span><i>✦</i><span>GROWTH</span><i>✦</i><span>CHALLENGE</span><i>✦</i><span>ONE TEAM</span><i>✦</i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03. NEW YEAR MESSAGE ============ -->
+      <section class="section" id="message">
+        <span class="sec-ghost" data-dir="1" aria-hidden="true">MESSAGE</span>
+        <div class="container">
+          <header class="sec-head" data-reveal>
+            <span class="sec-head__no">03</span>
+            <h2 class="sec-head__title">NEW YEAR MESSAGE</h2>
+            <p class="sec-head__sub">대표이사 신년사</p>
+          </header>
+
+          <div class="msg">
+            <div class="msg__lead" data-reveal>
+              <i class="fa-solid fa-quote-left msg__quote" aria-hidden="true"></i>
+              <h3 class="msg__headline" id="msgHeadline"></h3>
+              <p class="msg__sign" id="msgSign"></p>
+            </div>
+            <div class="msg__body" id="msgBody" data-reveal style="--d:.12s"></div>
+          </div>
+
+          <h3 class="sub-title" data-reveal><span>NEW DIRECTION</span>새로운 경영 방향</h3>
+          <div class="grid grid--3" id="msgDirections"></div>
+
+          <div class="keymsg" data-reveal>
+            <span class="keymsg__label">2027 KEY MESSAGE</span>
+            <p class="keymsg__txt gold-text" id="msgKey"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04. 2027 VISION ============ -->
+      <section class="section section--tint" id="vision">
+        <span class="sec-ghost" data-dir="-1" aria-hidden="true">VISION</span>
+        <div class="container">
+          <header class="sec-head" data-reveal>
+            <span class="sec-head__no">04</span>
+            <h2 class="sec-head__title">2027 VISION</h2>
+            <p class="sec-head__sub">더 위대한 RBG를 향한 네 가지 방향</p>
+          </header>
+          <div class="grid grid--2" id="visionGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ 05. OUR PEOPLE ============ -->
+      <section class="section" id="people">
+        <span class="sec-ghost" data-dir="1" aria-hidden="true">PEOPLE</span>
+        <div class="container">
+          <header class="sec-head" data-reveal>
+            <span class="sec-head__no">05</span>
+            <h2 class="sec-head__title">OUR PEOPLE</h2>
+            <p class="sec-head__sub">RBG를 만들어 가는 사람들</p>
+          </header>
+
+          <h3 class="sub-title" data-reveal><span>LEADERSHIP</span>경영진 및 리더</h3>
+          <div class="grid grid--4" id="leaderGrid"></div>
+
+          <h3 class="sub-title" data-reveal><span>BRANCH &amp; MEMBERS</span>지점 및 구성원</h3>
+          <div class="grid grid--3" id="branchGrid"></div>
+
+          <h3 class="sub-title" data-reveal><span>GROWTH STORY</span>RBG의 성장 스토리</h3>
+          <ol class="story" id="storyLine"></ol>
+        </div>
+      </section>
+
+      <!-- ============ 06. EVENT PROGRAM ============ -->
+      <section class="section section--tint" id="program">
+        <span class="sec-ghost" data-dir="-1" aria-hidden="true">PROGRAM</span>
+        <div class="container">
+          <header class="sec-head" data-reveal>
+            <span class="sec-head__no">06</span>
+            <h2 class="sec-head__title">EVENT PROGRAM</h2>
+            <p class="sec-head__sub">행사 프로그램 및 진행 일정</p>
+          </header>
+
+          <div class="program">
+            <aside class="info-card" data-reveal>
+              <p class="info-card__label">2027 RBG NEW YEAR KICK OFF</p>
+              <dl>
+                <div><dt><i class="fa-regular fa-calendar" aria-hidden="true"></i> DATE</dt><dd data-bind="event.date">2027. 01</dd></div>
+                <div><dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> VENUE</dt><dd data-bind="event.venue">장소 추후 공지</dd></div>
+              </dl>
+              <p class="info-card__note" data-bind="event.note"></p>
+              <a class="btn btn--line btn--sm" href="tel:01048111678"><span><i class="fa-solid fa-phone" aria-hidden="true"></i> 행사 문의</span></a>
+            </aside>
+
+            <ol class="timeline" id="programList"></ol>
+          </div>
+
+          <h3 class="sub-title" data-reveal><span>HIGHLIGHT</span>주요 이벤트</h3>
+          <div class="grid grid--3" id="highlightGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ 07. RBG AWARDS ============ -->
+      <section class="section" id="awards">
+        <span class="sec-ghost" data-dir="1" aria-hidden="true">AWARDS</span>
+        <div class="container">
+          <header class="sec-head" data-reveal>
+            <span class="sec-head__no">07</span>
+            <h2 class="sec-head__title">RBG AWARDS</h2>
+            <p class="sec-head__sub">한 해를 빛낸 RBG의 주인공들</p>
+          </header>
+          <div class="grid grid--3" id="awardGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ 08. 2027 PROMISE ============ -->
+      <section class="section section--tint" id="promise">
+        <span class="sec-ghost" data-dir="-1" aria-hidden="true">PROMISE</span>
+        <div class="container">
+          <header class="sec-head" data-reveal>
+            <span class="sec-head__no">08</span>
+            <h2 class="sec-head__title">2027 PROMISE</h2>
+            <p class="sec-head__sub">나의 새해 다짐과 목표, 동료를 향한 응원을 남겨주세요</p>
+          </header>
+
+          <div class="promise">
+            <form id="promiseForm" class="p-form" novalidate data-reveal>
+              <h3 class="p-form__title">MY 2027 PROMISE</h3>
+
+              <div class="field">
+                <label for="pName">이름 <em>*</em></label>
+                <input id="pName" name="name" type="text" maxlength="20" required autocomplete="name" placeholder="이름을 입력하세요">
+              </div>
+
+              <div class="field">
+                <label for="pTeam">소속 지점 / 팀</label>
+                <input id="pTeam" name="team" type="text" maxlength="30" placeholder="예: 본사, ○○점">
+              </div>
+
+              <fieldset class="field">
+                <legend>구분</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="category" value="새해 다짐" checked><span>새해 다짐</span></label>
+                  <label class="chip"><input type="radio" name="category" value="목표 공유"><span>목표 공유</span></label>
+                  <label class="chip"><input type="radio" name="category" value="응원 메시지"><span>응원 메시지</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="pMsg">내용 <em>*</em></label>
+                <textarea id="pMsg" name="message" rows="5" maxlength="200" required placeholder="2027년, 나의 다짐을 적어주세요"></textarea>
+                <span class="field__count"><b id="pCount">0</b> / 200</span>
+              </div>
+
+              <p class="p-form__note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 작성한 이름과 내용은 이 페이지에 공개됩니다.</p>
+              <button type="submit" class="btn btn--gold btn--block" id="pSubmit"><span>다짐 등록하기</span></button>
+            </form>
+
+            <div class="p-wall" data-reveal style="--d:.12s">
+              <div class="p-wall__top">
+                <p class="p-wall__count">PROMISE WALL <b id="pTotal">0</b></p>
+                <div class="tabs" id="pTabs" role="group" aria-label="다짐 구분 필터">
+                  <button type="button" class="is-active" data-filter="all">전체</button>
+                  <button type="button" data-filter="새해 다짐">새해 다짐</button>
+                  <button type="button" data-filter="목표 공유">목표 공유</button>
+                  <button type="button" data-filter="응원 메시지">응원 메시지</button>
+                </div>
+              </div>
+              <div class="p-list" id="pList" aria-live="polite"></div>
+              <button type="button" class="btn btn--line btn--sm p-more" id="pMore" hidden><span>더 보기</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 09. GALLERY ============ -->
+      <section class="section" id="gallery">
+        <span class="sec-ghost" data-dir="1" aria-hidden="true">GALLERY</span>
+        <div class="container">
+          <header class="sec-head" data-reveal>
+            <span class="sec-head__no">09</span>
+            <h2 class="sec-head__title">GALLERY</h2>
+            <p class="sec-head__sub">행사 사진 · 영상 · 주요 기록</p>
+          </header>
+
+          <div class="tabs tabs--center" id="gTabs" role="group" aria-label="갤러리 필터" data-reveal>
+            <button type="button" class="is-active" data-filter="all">ALL</button>
+            <button type="button" data-filter="photo">PHOTO</button>
+            <button type="button" data-filter="video">VIDEO</button>
+          </div>
+          <div class="gallery" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ 10. ENDING ============ -->
+      <section class="section ending" id="ending">
+        <div class="container">
+          <p class="ending__no" data-reveal>10 — ENDING</p>
+          <h2 class="ending__title gold-text" data-reveal>WE ARE RBG</h2>
+          <p class="ending__copy" data-reveal style="--d:.1s">
+            <span>ONE TEAM.</span> <span>ONE DREAM.</span> <span>ONE FUTURE.</span>
+          </p>
+
+          <address class="contact" data-reveal style="--d:.15s">
+            <p class="contact__label">CONTACT US</p>
+            <p class="contact__org">ROHAN BEAUTICIAN GROUP</p>
+            <div class="contact__links">
+              <a href="tel:01048111678" class="contact__link" aria-label="전화 걸기 010-4811-1678">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <span><small>TEL.</small>010-4811-1678</span>
+              </a>
+              <a href="mailto:nautica7007@naver.com" class="contact__link" aria-label="이메일 보내기 nautica7007@naver.com">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span><small>E-MAIL.</small>nautica7007@naver.com</span>
+              </a>
+            </div>
+          </address>
+
+          <div class="share" data-reveal style="--d:.2s">
+            <p class="share__label">SHARE</p>
+            <div class="share__btns">
+              <button type="button" data-share="native" aria-label="공유하기" hidden><i class="fa-solid fa-share-nodes"></i></button>
+              <button type="button" data-share="facebook" aria-label="페이스북으로 공유"><i class="fa-brands fa-facebook-f"></i></button>
+              <button type="button" data-share="x" aria-label="X로 공유"><i class="fa-brands fa-x-twitter"></i></button>
+              <button type="button" data-share="band" aria-label="네이버 밴드로 공유"><b>BAND</b></button>
+              <button type="button" data-share="copy" aria-label="링크 복사"><i class="fa-solid fa-link"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__in">
+        <div class="footer__brand">
+          <p class="footer__org">ROHAN BEAUTICIAN GROUP</p>
+          <p class="footer__event">2027 NEW YEAR KICK OFF</p>
+          <p class="footer__slogan">A NEW BEGINNING, A GREATER RBG</p>
+        </div>
+
+        <address class="footer__contact">
+          <p class="footer__label">CONTACT</p>
+          <p><a href="tel:01048111678">TEL. 010-4811-1678</a></p>
+          <p><a href="mailto:nautica7007@naver.com">E-MAIL. nautica7007@naver.com</a></p>
+        </address>
+      </div>
+      <p class="footer__copy">© 2027 ROHAN BEAUTICIAN GROUP. ALL RIGHTS RESERVED.</p>
+    </footer>
+  </div>
+
+  <!-- 갤러리 라이트박스 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="갤러리 크게 보기" hidden>
+    <button type="button" class="lightbox__close" id="lbClose" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="이전"><i class="fa-solid fa-chevron-left"></i></button>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="다음"><i class="fa-solid fa-chevron-right"></i></button>
+    <figure class="lightbox__fig">
+      <div class="lightbox__media" id="lbMedia"></div>
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="맨 위로"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/content.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
