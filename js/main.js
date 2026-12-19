@@ -476,14 +476,14 @@
   }
 
   /* ==========================================================
-     08. 2027 PROMISE (Table API: tables/promises)
+     08. 2027 PROMISE (localStorage 저장)
      ========================================================== */
   function initPromise() {
     var form = $('#promiseForm');
     var listEl = $('#pList');
     if (!form || !listEl) return;
 
-    var TABLE = 'tables/promises';
+    var STORE_KEY = 'rbg2027_promises';
     var PAGE = 6;
     var CHEER_KEY = 'rbg2027_cheered';
     var items = [];
@@ -509,6 +509,27 @@
         var a = cheered();
         if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(CHEER_KEY, JSON.stringify(a)); }
       } catch (e) { /* 저장 불가 환경은 무시 */ }
+    }
+
+    /* 브라우저 localStorage 저장소 읽기 / 쓰기 */
+    function readStore() {
+      try {
+        var arr = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function writeStore() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(items));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function newId() {
+      return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
     }
 
     function fmtDate(ms) {
@@ -563,72 +584,22 @@
       refreshST();
     }
 
-    function showError() {
-      listEl.textContent = '';
-      var e = el('p', 'empty');
-      var i = el('i', 'fa-solid fa-triangle-exclamation');
-      i.setAttribute('aria-hidden', 'true');
-      e.appendChild(i);
-      e.appendChild(document.createTextNode('다짐 목록을 불러오지 못했습니다. '));
-      var b = el('button', 'btn btn--line btn--sm');
-      b.type = 'button';
-      b.style.marginTop = '16px';
-      b.appendChild(el('span', '', '다시 시도'));
-      b.addEventListener('click', load);
-      e.appendChild(document.createElement('br'));
-      e.appendChild(b);
-      listEl.appendChild(e);
-      if (more) more.hidden = true;
+    function load() {
+      items = readStore().filter(function (r) { return r && r.id && r.deleted !== true; });
+      items.sort(function (a, b) { return (Number(b.created_at) || 0) - (Number(a.created_at) || 0); });
+      loaded = true;
+      render();
     }
 
-    async function load() {
-      listEl.textContent = '';
-      listEl.appendChild(el('p', 'empty', '불러오는 중…'));
-      try {
-        var all = [], page = 1, tot = 0;
-        do {
-          var res = await fetch(TABLE + '?page=' + page + '&limit=100');
-          if (!res.ok) throw new Error('load ' + res.status);
-          var j = await res.json();
-          var rows = Array.isArray(j.data) ? j.data : [];
-          all = all.concat(rows);
-          tot = Number(j.total) || all.length;
-          if (!rows.length) break;
-          page++;
-        } while (all.length < tot && page <= 10);
-
-        items = all.filter(function (r) { return r && r.id && r.deleted !== true; });
-        items.sort(function (a, b) { return (Number(b.created_at) || 0) - (Number(a.created_at) || 0); });
-        loaded = true;
-        render();
-      } catch (err) {
-        console.error(err);
-        showError();
-      }
-    }
-
-    async function cheer(r, btn, num) {
+    function cheer(r, btn, num) {
       if (btn.getAttribute('aria-pressed') === 'true') { toast('이미 응원한 글입니다.'); return; }
       if (btn.disabled) return;
-      btn.disabled = true;
-      var next = (Number(r.cheers) || 0) + 1;
-      try {
-        var res = await fetch(TABLE + '/' + encodeURIComponent(r.id), {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cheers: next })
-        });
-        if (!res.ok) throw new Error('cheer ' + res.status);
-        r.cheers = next;
-        num.textContent = String(next);
-        btn.setAttribute('aria-pressed', 'true');
-        markCheered(r.id);
-      } catch (err) {
-        console.error(err);
-        toast('응원을 반영하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-      } finally {
-        btn.disabled = false;
-      }
+      r.cheers = (Number(r.cheers) || 0) + 1;
+      var saved = writeStore();
+      num.textContent = String(r.cheers);
+      btn.setAttribute('aria-pressed', 'true');
+      if (saved) markCheered(r.id);
+      if (!saved) toast('응원을 반영하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
     }
 
     // 입력 보조
@@ -641,7 +612,7 @@
       rd.addEventListener('change', function () { if (rd.checked) iMsg.placeholder = hints[rd.value] || ''; });
     });
 
-    form.addEventListener('submit', async function (e) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (submit.disabled) return;
 
@@ -656,36 +627,27 @@
       if (!name) { toast('이름을 입력해 주세요.'); iName.focus(); return; }
       if (!message) { toast('내용을 입력해 주세요.'); iMsg.focus(); return; }
 
-      submit.disabled = true;
-      try {
-        var res = await fetch(TABLE, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: name, team: team, category: category, message: message, cheers: 0 })
-        });
-        if (!res.ok) throw new Error('save ' + res.status);
-        var rec = await res.json();
-        if (!rec || !rec.id) throw new Error('save: no record');
-        if (!rec.created_at) rec.created_at = Date.now();
+      var rec = {
+        id: newId(),
+        name: name,
+        team: team,
+        category: category,
+        message: message,
+        cheers: 0,
+        created_at: Date.now()
+      };
+      items.unshift(rec);
+      var saved = writeStore();
 
-        if (!loaded) { await load(); }
-        if (!items.some(function (x) { return x.id === rec.id; })) items.unshift(rec);
+      filter = 'all';
+      visible = Math.max(visible, PAGE);
+      tabs.forEach(function (t) { t.classList.toggle('is-active', t.getAttribute('data-filter') === 'all'); });
+      render();
 
-        filter = 'all';
-        visible = Math.max(visible, PAGE);
-        tabs.forEach(function (t) { t.classList.toggle('is-active', t.getAttribute('data-filter') === 'all'); });
-        render();
-
-        form.reset();
-        count.textContent = '0';
-        iMsg.placeholder = hints['새해 다짐'];
-        toast('2027 다짐이 등록되었습니다.');
-      } catch (err) {
-        console.error(err);
-        toast('등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
-      } finally {
-        submit.disabled = false;
-      }
+      form.reset();
+      count.textContent = '0';
+      iMsg.placeholder = hints['새해 다짐'];
+      toast(saved ? '2027 다짐이 등록되었습니다.' : '다짐이 화면에 등록되었지만 이 브라우저에는 저장되지 않았습니다.');
     });
 
     tabs.forEach(function (t) {
